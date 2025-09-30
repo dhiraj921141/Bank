@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash Requests - Currency Chest MIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="sidebar-brand mb-4">
+                        <h4 class="text-white mb-1"><i class="fas fa-university"></i> Currency Chest</h4>
+                        <small class="text-white-50">Management Information System</small>
+                        <div class="mt-2">
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active position-relative" href="cash-requests.html">
+                                <i class="fas fa-money-bill-wave me-2"></i> Cash Requests
+                                <span class="notification-badge">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="branches.html">
+                                <i class="fas fa-building me-2"></i> Branches
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="routes.html">
+                                <i class="fas fa-route me-2"></i> Routes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vehicles.html">
+                                <i class="fas fa-truck me-2"></i> Vehicle Movements
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i> Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="help.html">
+                                <i class="fas fa-question-circle me-2"></i> Help
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin.html">
+                                <i class="fas fa-shield-alt me-2"></i> Admin Panel
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Cash Requests Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <span class="badge bg-primary current-date"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User-friendly header -->
+                <div class="user-friendly-card mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-2">
+                                <i class="fas fa-money-bill-wave text-success me-2"></i>
+                                Cash Request Management
+                            </h2>
+                            <p class="text-muted mb-0">Manage all cash indent and offload requests from your 62 branches. Filter, approve, and track request status in real-time.</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <a href="add-request.html" class="btn btn-success btn-user-friendly">
+                                <i class="fas fa-plus me-2"></i>New Request
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="user-friendly-card mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-filter me-2"></i>Filter & Search Requests
+                        </h5>
+                        <small class="text-muted">Use filters to find specific requests quickly</small>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="date" class="form-label">Date</label>
+                            <input type="date" class="form-control" id="date" name="date">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="dispatched">Dispatched</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="type" class="form-label">Type</label>
+                            <select class="form-select" id="type" name="type">
+                                <option value="">All Types</option>
+                                <option value="indent">Indent (Send Cash)</option>
+                                <option value="offload">Offload (Collect Cash)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Filter Buttons -->
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="btn btn-outline-warning" onclick="filterByStatus('pending')">
+                                    <i class="fas fa-clock me-1"></i>Pending (5)
+                                </button>
+                                <button type="button" class="btn btn-outline-success" onclick="filterByStatus('approved')">
+                                    <i class="fas fa-check me-1"></i>Approved (3)
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" onclick="filterByStatus('dispatched')">
+                                    <i class="fas fa-truck me-1"></i>Dispatched (2)
+                                </button>
+                                <button type="button" class="btn btn-outline-info" onclick="filterByStatus('completed')">
+                                    <i class="fas fa-check-double me-1"></i>Completed (7)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requests Table -->
+                <div class="user-friendly-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list me-2"></i>All Cash Requests
+                            <span class="badge bg-primary ms-2">17 Total</span>
+                        </h5>
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-secondary" onclick="exportRequests()">
+                                <i class="fas fa-download me-1"></i>Export
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="refreshRequests()">
+                                <i class="fas fa-sync me-1"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="requestsTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Branch</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsTableBody">
+                                <tr data-status="pending" data-type="indent">
+                                    <td><strong>REQ001</strong></td>
+                                    <td>BR015 - Kurla East Branch</td>
+                                    <td><span class="badge bg-success">Indent</span></td>
+                                    <td><strong>₹15,00,000</strong></td>
+                                    <td><span class="badge bg-danger">High</span></td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td>29/09/2024</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success" onclick="approveRequest('REQ001')" title="Approve">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info" onclick="viewRequest('REQ001')" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="rejectRequest('REQ001')" title="Reject">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr data-status="approved" data-type="offload">
+                                    <td><strong>REQ002</strong></td>
+                                    <td>BR032 - Vashi Branch</td>
+                                    <td><span class="badge bg-warning">Offload</span></td>
+                                    <td><strong>₹8,00,000</strong></td>
+                                    <td><span class="badge bg-info">Normal</span></td>
+                                    <td><span class="badge bg-success">Approved</span></td>
+                                    <td>29/09/2024</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="dispatchRequest('REQ002')" title="Dispatch">
+                                            <i class="fas fa-truck"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info" onclick="viewRequest('REQ002')" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr data-status="dispatched" data-type="indent">
+                                    <td><strong>REQ003</strong></td>
+                                    <td>BR048 - Thane West Branch</td>
+                                    <td><span class="badge bg-success">Indent</span></td>
+                                    <td><strong>₹20,00,000</strong></td>
+                                    <td><span class="badge bg-danger">High</span></td>
+                                    <td><span class="badge bg-primary">Dispatched</span></td>
+                                    <td>29/09/2024</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success" onclick="completeRequest('REQ003')" title="Mark Complete">
+                                            <i class="fas fa-check-double"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" onclick="trackRequest('REQ003')" title="Track Vehicle">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info" onclick="viewRequest('REQ003')" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr data-status="completed" data-type="offload">
+                                    <td><strong>REQ004</strong></td>
+                                    <td>BR007 - Chembur Branch</td>
+                                    <td><span class="badge bg-warning">Offload</span></td>
+                                    <td><strong>₹12,00,000</strong></td>
+                                    <td><span class="badge bg-info">Normal</span></td>
+                                    <td><span class="badge bg-info">Completed</span></td>
+                                    <td>28/09/2024</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info" onclick="viewRequest('REQ004')" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" onclick="printReceipt('REQ004')" title="Print Receipt">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr data-status="pending" data-type="indent">
+                                    <td><strong>REQ005</strong></td>
+                                    <td>BR023 - Malad West Branch</td>
+                                    <td><span class="badge bg-success">Indent</span></td>
+                                    <td><strong>₹10,00,000</strong></td>
+                                    <td><span class="badge bg-info">Normal</span></td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td>29/09/2024</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success" onclick="approveRequest('REQ005')" title="Approve">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info" onclick="viewRequest('REQ005')" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="rejectRequest('REQ005')" title="Reject">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date in filter
+            document.getElementById('date').value = new Date().toISOString().split('T')[0];
+            
+            // Load cash requests
+            loadCashRequests();
+            
+            // Add event listeners for filters
+            document.getElementById('date').addEventListener('change', loadCashRequests);
+            document.getElementById('status').addEventListener('change', loadCashRequests);
+            document.getElementById('type').addEventListener('change', loadCashRequests);
+        });
+
+        function loadCashRequests() {
+            const dateFilter = document.getElementById('date').value;
+            const statusFilter = document.getElementById('status').value || 'all';
+            const typeFilter = document.getElementById('type').value;
+            
+            let requests = API.getCashRequests(dateFilter, statusFilter);
+            
+            // Additional type filtering
+            if (typeFilter) {
+                requests = requests.filter(req => req.request_type === typeFilter);
+            }
+            
+            updateRequestsTable(requests);
+            updateFilterCounts();
+        }
+
+        function updateRequestsTable(requests) {
+            const tbody = document.getElementById('requestsTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            if (requests.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">
+                            <i class="fas fa-inbox fa-2x mb-2"></i><br>
+                            No requests found for the selected filters
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            requests.forEach((request, index) => {
+                const branch = mockDatabase.branches.find(b => b.id === request.branch_id);
+                const row = document.createElement('tr');
+                row.dataset.status = request.status;
+                row.dataset.type = request.request_type;
+                
+                const priorityClass = {
+                    'high': 'bg-danger',
+                    'normal': 'bg-info',
+                    'low': 'bg-secondary'
+                }[request.priority] || 'bg-info';
+                
+                const statusClass = {
+                    'pending': 'bg-warning',
+                    'approved': 'bg-success',
+                    'dispatched': 'bg-primary',
+                    'completed': 'bg-info'
+                }[request.status] || 'bg-secondary';
+                
+                const typeClass = request.request_type === 'indent' ? 'bg-success' : 'bg-warning';
+                
+                row.innerHTML = `
+                    <td><strong>REQ${String(request.id).padStart(3, '0')}</strong></td>
+                    <td>${branch.branch_code} - ${branch.branch_name}</td>
+                    <td><span class="badge ${typeClass}">${request.request_type.charAt(0).toUpperCase() + request.request_type.slice(1)}</span></td>
+                    <td><strong>${formatCurrency(request.amount)}</strong></td>
+                    <td><span class="badge ${priorityClass}">${request.priority.charAt(0).toUpperCase() + request.priority.slice(1)}</span></td>
+                    <td><span class="badge ${statusClass}">${request.status.charAt(0).toUpperCase() + request.status.slice(1)}</span></td>
+                    <td>${formatDate(request.request_date)}</td>
+                    <td>
+                        ${getActionButtons(request)}
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            // Update total count
+            const totalBadge = document.querySelector('.badge.bg-primary');
+            if (totalBadge) {
+                totalBadge.textContent = `${requests.length} Total`;
+            }
+        }
+
+        function getActionButtons(request) {
+            let buttons = '';
+            
+            if (request.status === 'pending') {
+                buttons += `
+                    <button class="btn btn-sm btn-success me-1" onclick="approveRequest('REQ${String(request.id).padStart(3, '0')}')" title="Approve">
+                        <i class="fas fa-check"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger me-1" onclick="rejectRequest('REQ${String(request.id).padStart(3, '0')}')" title="Reject">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+            } else if (request.status === 'approved') {
+                buttons += `
+                    <button class="btn btn-sm btn-primary me-1" onclick="dispatchRequest('REQ${String(request.id).padStart(3, '0')}')" title="Dispatch">
+                        <i class="fas fa-truck"></i>
+                    </button>
+                `;
+            } else if (request.status === 'dispatched') {
+                buttons += `
+                    <button class="btn btn-sm btn-success me-1" onclick="completeRequest('REQ${String(request.id).padStart(3, '0')}')" title="Mark Complete">
+                        <i class="fas fa-check-double"></i>
+                    </button>
+                    <button class="btn btn-sm btn-warning me-1" onclick="trackRequest('REQ${String(request.id).padStart(3, '0')}')" title="Track Vehicle">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                `;
+            } else if (request.status === 'completed') {
+                buttons += `
+                    <button class="btn btn-sm btn-secondary me-1" onclick="printReceipt('REQ${String(request.id).padStart(3, '0')}')" title="Print Receipt">
+                        <i class="fas fa-print"></i>
+                    </button>
+                `;
+            }
+            
+            buttons += `
+                <button class="btn btn-sm btn-info" onclick="viewRequest('REQ${String(request.id).padStart(3, '0')}')" title="View Details">
+                    <i class="fas fa-eye"></i>
+                </button>
+            `;
+            
+            return buttons;
+        }
+
+        function updateFilterCounts() {
+            const allRequests = API.getCashRequests();
+            const today = new Date().toISOString().split('T')[0];
+            const todayRequests = allRequests.filter(req => req.request_date === today);
+            
+            const counts = {
+                pending: todayRequests.filter(req => req.status === 'pending').length,
+                approved: todayRequests.filter(req => req.status === 'approved').length,
+                dispatched: todayRequests.filter(req => req.status === 'dispatched').length,
+                completed: todayRequests.filter(req => req.status === 'completed').length
+            };
+            
+            // Update quick filter buttons
+            const filterButtons = document.querySelectorAll('.btn-group-sm .btn');
+            filterButtons.forEach(button => {
+                const text = button.textContent;
+                if (text.includes('Pending')) button.innerHTML = `<i class="fas fa-clock me-1"></i>Pending (${counts.pending})`;
+                if (text.includes('Approved')) button.innerHTML = `<i class="fas fa-check me-1"></i>Approved (${counts.approved})`;
+                if (text.includes('Dispatched')) button.innerHTML = `<i class="fas fa-truck me-1"></i>Dispatched (${counts.dispatched})`;
+                if (text.includes('Completed')) button.innerHTML = `<i class="fas fa-check-double me-1"></i>Completed (${counts.completed})`;
+            });
+        }
+
+        function filterByStatus(status) {
+            const rows = document.querySelectorAll('#requestsTableBody tr');
+            rows.forEach(row => {
+                if (status === 'all' || row.dataset.status === status) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            const visibleRows = document.querySelectorAll('#requestsTableBody tr:not([style*="display: none"])');
+            showSuccessMessage(`📋 Showing ${visibleRows.length} ${status} requests`);
+        }
+
+        function approveRequest(id) {
+            showSuccessMessage(`✅ Request ${id} approved successfully! Vehicle will be dispatched soon.`);
+            // Update UI
+            const row = document.querySelector(`tr:has(td:contains("${id}"))`);
+            if (row) {
+                const statusBadge = row.querySelector('.badge.bg-warning');
+                if (statusBadge) {
+                    statusBadge.className = 'badge bg-success';
+                    statusBadge.textContent = 'Approved';
+                }
+            }
+        }
+
+        function dispatchRequest(id) {
+            showSuccessMessage(`🚛 Request ${id} dispatched! Vehicle MH12AB1234 is en route.`);
+        }
+
+        function completeRequest(id) {
+            showSuccessMessage(`✅ Request ${id} completed successfully! Transaction recorded.`);
+        }
+
+        function rejectRequest(id) {
+            if (confirm(`❌ Are you sure you want to reject request ${id}?`)) {
+                showSuccessMessage(`❌ Request ${id} has been rejected.`);
+            }
+        }
+
+        function viewRequest(id) {
+            showSuccessMessage(`👁️ Opening detailed view for request ${id}`);
+        }
+
+        function trackRequest(id) {
+            showSuccessMessage(`📍 Tracking vehicle for request ${id}. Current location: Thane-Belapur Road`);
+        }
+
+        function printReceipt(id) {
+            showSuccessMessage(`🖨️ Printing receipt for completed request ${id}`);
+        }
+
+        function exportRequests() {
+            showSuccessMessage(`📥 Exporting all requests to Excel file...`);
+        }
+
+        function refreshRequests() {
+            showSuccessMessage(`🔄 Refreshing requests data...`);
+        }
+
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message position-fixed';
+            successDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            successDiv.innerHTML = `<i class="fas fa-check-circle me-2"></i>${message}`;
+            document.body.appendChild(successDiv);
+            setTimeout(() => successDiv.remove(), 4000);
+        }
+    </script>
+</body>
+</html>

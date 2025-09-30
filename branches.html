@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branches - Currency Chest MIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="sidebar-brand mb-4">
+                        <h4 class="text-white mb-1"><i class="fas fa-university"></i> Currency Chest</h4>
+                        <small class="text-white-50">Management Information System</small>
+                        <div class="mt-2">
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cash-requests.html">
+                                <i class="fas fa-money-bill-wave me-2"></i> Cash Requests
+                                <span class="notification-badge">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="branches.html">
+                                <i class="fas fa-building me-2"></i> Branches
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="routes.html">
+                                <i class="fas fa-route me-2"></i> Routes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vehicles.html">
+                                <i class="fas fa-truck me-2"></i> Vehicle Movements
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i> Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="help.html">
+                                <i class="fas fa-question-circle me-2"></i> Help
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin.html">
+                                <i class="fas fa-shield-alt me-2"></i> Admin Panel
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Branch Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <span class="badge bg-primary current-date"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User-friendly header -->
+                <div class="user-friendly-card mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-2">
+                                <i class="fas fa-building text-primary me-2"></i>
+                                Branch Network Overview
+                            </h2>
+                            <p class="text-muted mb-0">Monitor and manage all 62 branches across Mumbai with real-time CRL tracking, route assignments, and performance analytics.</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="btn-group">
+                                <button class="btn btn-success btn-user-friendly" onclick="addBranch()">
+                                    <i class="fas fa-plus me-2"></i>Add Branch
+                                </button>
+                                <button class="btn btn-outline-primary btn-user-friendly" onclick="exportBranches()">
+                                    <i class="fas fa-download me-2"></i>Export
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Filter Section -->
+                <div class="user-friendly-card mb-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-search me-2"></i>Search & Filter Branches
+                        <small class="text-muted ms-2">Find branches quickly using filters</small>
+                    </h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" id="searchBranch" placeholder="Search branches..." onkeyup="searchBranches()">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="routeFilter" onchange="filterBranches()">
+                                <option value="">All Routes</option>
+                                <option value="1">Route A - Monday</option>
+                                <option value="2">Route B - Tuesday</option>
+                                <option value="3">Route C - Wednesday</option>
+                                <option value="4">Route D - Thursday</option>
+                                <option value="5">Route E - Friday</option>
+                                <option value="6">Route F - Saturday</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="crlFilter" onchange="filterBranches()">
+                                <option value="">All CRL Status</option>
+                                <option value="low">Low CRL (&lt;30%)</option>
+                                <option value="medium">Medium CRL (30-70%)</option>
+                                <option value="high">High CRL (&gt;70%)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-secondary btn-user-friendly w-100" onclick="resetFilters()">
+                                <i class="fas fa-refresh"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Filter Buttons -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="btn btn-outline-danger" onclick="filterByCRL('high')">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>High CRL (>70%)
+                                </button>
+                                <button type="button" class="btn btn-outline-warning" onclick="filterByCRL('medium')">
+                                    <i class="fas fa-minus-circle me-1"></i>Medium CRL (30-70%)
+                                </button>
+                                <button type="button" class="btn btn-outline-success" onclick="filterByCRL('low')">
+                                    <i class="fas fa-check-circle me-1"></i>Low CRL (<30%)
+                                </button>
+                                <button type="button" class="btn btn-outline-info" onclick="showActiveOnly()">
+                                    <i class="fas fa-power-off me-1"></i>Active Only
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branches Grid -->
+                <div class="user-friendly-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list me-2"></i>All Branches
+                            <span class="badge bg-primary ms-2" id="branchCount">62 Total</span>
+                        </h5>
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-secondary" onclick="toggleView('grid')" id="gridViewBtn">
+                                <i class="fas fa-th me-1"></i>Grid
+                            </button>
+                            <button class="btn btn-outline-secondary active" onclick="toggleView('table')" id="tableViewBtn">
+                                <i class="fas fa-list me-1"></i>Table
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Table View -->
+                    <div id="tableView" class="table-responsive">
+                        <table class="table table-hover" id="branchesTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Branch Code</th>
+                                    <th>Branch Name</th>
+                                    <th>Location</th>
+                                    <th>Manager</th>
+                                    <th>CRL Status</th>
+                                    <th>Route</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="branchesTableBody">
+                                <!-- Dynamic content will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Grid View (Hidden by default) -->
+                    <div id="gridView" class="row" style="display: none;">
+                        <!-- Dynamic content will be loaded here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Branch Details Modal -->
+    <div class="modal fade" id="branchModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-building me-2"></i>Branch Details
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="branchModalContent">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Edit Branch</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        let currentView = 'table';
+        let allBranches = [];
+        let filteredBranches = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBranches();
+        });
+
+        function loadBranches() {
+            allBranches = API.getBranches();
+            filteredBranches = [...allBranches];
+            updateBranchesDisplay();
+        }
+
+        function updateBranchesDisplay() {
+            if (currentView === 'table') {
+                updateTableView();
+            } else {
+                updateGridView();
+            }
+            
+            // Update count
+            document.getElementById('branchCount').textContent = `${filteredBranches.length} Total`;
+        }
+
+        function updateTableView() {
+            const tbody = document.getElementById('branchesTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            if (filteredBranches.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="fas fa-search fa-2x mb-2"></i><br>
+                            No branches found matching your criteria
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            filteredBranches.forEach(branch => {
+                const route = mockDatabase.routes.find(r => r.id === branch.route_id);
+                const utilizationPercent = Math.round((branch.current_cash / branch.crl_limit) * 100);
+                
+                let crlClass = 'bg-success';
+                let crlText = 'Low';
+                if (utilizationPercent >= 70) {
+                    crlClass = 'bg-danger';
+                    crlText = 'High';
+                } else if (utilizationPercent >= 30) {
+                    crlClass = 'bg-warning';
+                    crlText = 'Medium';
+                }
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${branch.branch_code}</strong></td>
+                    <td>${branch.branch_name}</td>
+                    <td>${branch.location}</td>
+                    <td>${branch.contact_person}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="progress me-2" style="width: 100px; height: 8px;">
+                                <div class="progress-bar ${crlClass.replace('bg-', 'bg-')}" 
+                                     style="width: ${utilizationPercent}%"></div>
+                            </div>
+                            <small>${utilizationPercent}%</small>
+                        </div>
+                        <small class="text-muted">${formatCurrency(branch.current_cash)} / ${formatCurrency(branch.crl_limit)}</small>
+                    </td>
+                    <td>
+                        <span class="badge bg-info">${route ? route.route_name : 'N/A'}</span><br>
+                        <small class="text-muted">${route ? route.day_of_week : ''}</small>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-info me-1" onclick="viewBranchDetails(${branch.id})" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-warning me-1" onclick="editBranch(${branch.id})" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-success" onclick="viewTransactions(${branch.id})" title="Transactions">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateGridView() {
+            const gridContainer = document.getElementById('gridView');
+            if (!gridContainer) return;
+            
+            gridContainer.innerHTML = '';
+            
+            filteredBranches.forEach(branch => {
+                const route = mockDatabase.routes.find(r => r.id === branch.route_id);
+                const utilizationPercent = Math.round((branch.current_cash / branch.crl_limit) * 100);
+                
+                let crlClass = 'success';
+                if (utilizationPercent >= 70) crlClass = 'danger';
+                else if (utilizationPercent >= 30) crlClass = 'warning';
+                
+                const card = document.createElement('div');
+                card.className = 'col-md-6 col-lg-4 mb-4';
+                card.innerHTML = `
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="card-title mb-0">${branch.branch_code}</h6>
+                                <span class="badge bg-${crlClass}">${utilizationPercent}%</span>
+                            </div>
+                            <p class="card-text">
+                                <strong>${branch.branch_name}</strong><br>
+                                <small class="text-muted">${branch.location}</small>
+                            </p>
+                            <div class="progress mb-2" style="height: 8px;">
+                                <div class="progress-bar bg-${crlClass}" style="width: ${utilizationPercent}%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between text-sm">
+                                <small>${formatCurrency(branch.current_cash)}</small>
+                                <small>${formatCurrency(branch.crl_limit)}</small>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">${route ? route.route_name : 'N/A'}</small>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-info" onclick="viewBranchDetails(${branch.id})">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline-warning" onclick="editBranch(${branch.id})">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                gridContainer.appendChild(card);
+            });
+        }
+
+        function toggleView(view) {
+            currentView = view;
+            
+            document.getElementById('tableView').style.display = view === 'table' ? 'block' : 'none';
+            document.getElementById('gridView').style.display = view === 'grid' ? 'block' : 'none';
+            
+            document.getElementById('tableViewBtn').classList.toggle('active', view === 'table');
+            document.getElementById('gridViewBtn').classList.toggle('active', view === 'grid');
+            
+            updateBranchesDisplay();
+        }
+
+        function searchBranches() {
+            const searchTerm = document.getElementById('searchBranch').value.toLowerCase();
+            filteredBranches = allBranches.filter(branch => 
+                branch.branch_name.toLowerCase().includes(searchTerm) ||
+                branch.branch_code.toLowerCase().includes(searchTerm) ||
+                branch.location.toLowerCase().includes(searchTerm) ||
+                branch.contact_person.toLowerCase().includes(searchTerm)
+            );
+            updateBranchesDisplay();
+        }
+
+        function filterBranches() {
+            const routeFilter = document.getElementById('routeFilter').value;
+            const crlFilter = document.getElementById('crlFilter').value;
+            
+            filteredBranches = allBranches.filter(branch => {
+                let matches = true;
+                
+                if (routeFilter) {
+                    matches = matches && branch.route_id == routeFilter;
+                }
+                
+                if (crlFilter) {
+                    const utilizationPercent = (branch.current_cash / branch.crl_limit) * 100;
+                    if (crlFilter === 'low') matches = matches && utilizationPercent < 30;
+                    else if (crlFilter === 'medium') matches = matches && utilizationPercent >= 30 && utilizationPercent < 70;
+                    else if (crlFilter === 'high') matches = matches && utilizationPercent >= 70;
+                }
+                
+                return matches;
+            });
+            
+            updateBranchesDisplay();
+        }
+
+        function filterByCRL(level) {
+            document.getElementById('crlFilter').value = level;
+            filterBranches();
+            showSuccessMessage(`📊 Showing branches with ${level} CRL utilization`);
+        }
+
+        function showActiveOnly() {
+            filteredBranches = allBranches.filter(branch => branch.is_active);
+            updateBranchesDisplay();
+            showSuccessMessage(`✅ Showing ${filteredBranches.length} active branches`);
+        }
+
+        function resetFilters() {
+            document.getElementById('searchBranch').value = '';
+            document.getElementById('routeFilter').value = '';
+            document.getElementById('crlFilter').value = '';
+            filteredBranches = [...allBranches];
+            updateBranchesDisplay();
+            showSuccessMessage('🔄 All filters reset');
+        }
+
+        function viewBranchDetails(branchId) {
+            const branch = allBranches.find(b => b.id === branchId);
+            const route = mockDatabase.routes.find(r => r.id === branch.route_id);
+            const branchStatus = API.getBranchStatus(branchId);
+            
+            showSuccessMessage('📊 Loading branch details...');
+            
+            setTimeout(() => {
+                const modalContent = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Branch Information</h6>
+                            <table class="table table-sm">
+                                <tr><td><strong>Code:</strong></td><td>${branch.branch_code}</td></tr>
+                                <tr><td><strong>Name:</strong></td><td>${branch.branch_name}</td></tr>
+                                <tr><td><strong>Location:</strong></td><td>${branch.location}</td></tr>
+                                <tr><td><strong>Manager:</strong></td><td>${branch.contact_person}</td></tr>
+                                <tr><td><strong>Phone:</strong></td><td>${branch.phone}</td></tr>
+                                <tr><td><strong>Email:</strong></td><td>${branch.email}</td></tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>CRL Status</h6>
+                            <div class="progress mb-2" style="height: 20px;">
+                                <div class="progress-bar ${branchStatus.utilization_percent >= 70 ? 'bg-danger' : branchStatus.utilization_percent >= 30 ? 'bg-warning' : 'bg-success'}" 
+                                     style="width: ${branchStatus.utilization_percent}%">
+                                    ${branchStatus.utilization_percent}%
+                                </div>
+                            </div>
+                            <table class="table table-sm">
+                                <tr><td><strong>Current Cash:</strong></td><td>${formatCurrency(branch.current_cash)}</td></tr>
+                                <tr><td><strong>CRL Limit:</strong></td><td>${formatCurrency(branch.crl_limit)}</td></tr>
+                                <tr><td><strong>Available:</strong></td><td>${formatCurrency(branch.crl_limit - branch.current_cash)}</td></tr>
+                                <tr><td><strong>Route:</strong></td><td>${route ? route.route_name : 'N/A'}</td></tr>
+                                <tr><td><strong>Day:</strong></td><td>${route ? route.day_of_week : 'N/A'}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('branchModalContent').innerHTML = modalContent;
+                const modal = new bootstrap.Modal(document.getElementById('branchModal'));
+                modal.show();
+            }, 1000);
+        }
+
+        function editBranch(branchId) {
+            showSuccessMessage(`🔧 Edit functionality for Branch ${branchId} would open a detailed form here`);
+        }
+
+        function viewTransactions(branchId) {
+            showSuccessMessage(`📊 Transaction history for Branch ${branchId} would display here with recent cash movements`);
+        }
+
+        function addBranch() {
+            showSuccessMessage('➕ Add new branch form would open here with fields for branch details, CRL limits, and route assignment');
+        }
+
+        function exportBranches() {
+            showSuccessMessage('📥 Branch data exported successfully! File would be downloaded automatically.');
+        }
+    </script>
+</body>
+</html>

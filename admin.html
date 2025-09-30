@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Currency Chest MIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        .admin-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+        .credential-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        .credential-card:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .password-field {
+            font-family: 'Courier New', monospace;
+            background: #2c3e50;
+            color: #ecf0f1;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+        }
+        .copy-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 15px;
+        }
+        .admin-stats {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        .search-highlight {
+            background-color: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1><i class="fas fa-shield-alt me-3"></i>Currency Chest MIS - Admin Panel</h1>
+                    <p class="mb-0">Comprehensive administration and user management system</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <span class="badge bg-success fs-6">
+                        <i class="fas fa-user-shield me-2"></i>Super Admin
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Admin Dashboard Stats -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="admin-stats">
+                    <h3><i class="fas fa-building"></i> 62</h3>
+                    <p class="mb-0">Total Branches</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="admin-stats">
+                    <h3><i class="fas fa-users"></i> 62</h3>
+                    <p class="mb-0">Active Users</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="admin-stats">
+                    <h3><i class="fas fa-route"></i> 6</h3>
+                    <p class="mb-0">Routes</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="admin-stats">
+                    <h3><i class="fas fa-shield-check"></i> 100%</h3>
+                    <p class="mb-0">Security</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Actions -->
+        <div class="admin-card mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h4><i class="fas fa-cogs text-primary me-2"></i>Admin Actions</h4>
+                    <p class="text-muted mb-0">Manage system settings, users, and generate reports</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="btn-group">
+                        <button class="btn btn-primary btn-user-friendly" onclick="generateAllPasswords()">
+                            <i class="fas fa-key me-2"></i>Reset All Passwords
+                        </button>
+                        <button class="btn btn-success btn-user-friendly" onclick="exportCredentials()">
+                            <i class="fas fa-download me-2"></i>Export CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="admin-card mb-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="form-label"><i class="fas fa-search me-2"></i>Search Branches</label>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search by branch code, name, location, or manager..." onkeyup="searchBranches()">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-route me-2"></i>Filter by Route</label>
+                    <select class="form-select" id="routeFilter" onchange="filterByRoute()">
+                        <option value="">All Routes</option>
+                        <option value="1">Route A - Monday</option>
+                        <option value="2">Route B - Tuesday</option>
+                        <option value="3">Route C - Wednesday</option>
+                        <option value="4">Route D - Thursday</option>
+                        <option value="5">Route E - Friday</option>
+                        <option value="6">Route F - Saturday</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-eye me-2"></i>View Options</label>
+                    <div class="btn-group w-100">
+                        <button class="btn btn-outline-primary active" onclick="showPasswords(true)" id="showBtn">
+                            <i class="fas fa-eye"></i> Show
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="showPasswords(false)" id="hideBtn">
+                            <i class="fas fa-eye-slash"></i> Hide
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Branch Credentials -->
+        <div class="admin-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4><i class="fas fa-users text-success me-2"></i>Branch Login Credentials</h4>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-info" onclick="selectAll()">
+                        <i class="fas fa-check-square me-1"></i>Select All
+                    </button>
+                    <button class="btn btn-outline-warning" onclick="copySelected()">
+                        <i class="fas fa-copy me-1"></i>Copy Selected
+                    </button>
+                    <button class="btn btn-outline-danger" onclick="resetSelected()">
+                        <i class="fas fa-sync me-1"></i>Reset Selected
+                    </button>
+                </div>
+            </div>
+            
+            <div id="credentialsContainer">
+                <!-- Credentials will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Actions Modal -->
+    <div class="modal fade" id="bulkModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-cogs me-2"></i>Bulk Actions
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="bulkModalContent">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirmBulkAction">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        let branchCredentials = [];
+        let filteredCredentials = [];
+        let passwordsVisible = true;
+        let selectedBranches = new Set();
+
+        // Initialize admin panel
+        document.addEventListener('DOMContentLoaded', function() {
+            generateBranchCredentials();
+            loadCredentials();
+        });
+
+        function generateBranchCredentials() {
+            branchCredentials = [];
+            
+            // Get branches from mock database
+            const branches = mockDatabase.branches;
+            
+            branches.forEach((branch, index) => {
+                const credential = {
+                    id: branch.id,
+                    branchCode: branch.branch_code,
+                    branchName: branch.branch_name,
+                    location: branch.location,
+                    manager: branch.contact_person,
+                    phone: branch.phone,
+                    email: branch.email,
+                    routeId: branch.route_id,
+                    loginId: generateLoginId(branch),
+                    password: generateSecurePassword(),
+                    lastLogin: generateRandomDate(),
+                    status: 'active',
+                    role: 'branch_manager'
+                };
+                
+                branchCredentials.push(credential);
+            });
+            
+            filteredCredentials = [...branchCredentials];
+        }
+
+        function generateLoginId(branch) {
+            // Create user-friendly login ID
+            const area = branch.location.replace(/\s+/g, '').toLowerCase();
+            return `${branch.branch_code.toLowerCase()}_${area}`;
+        }
+
+        function generateSecurePassword() {
+            // Generate secure 12-character password
+            const chars = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$%&*';
+            let password = '';
+            
+            // Ensure at least one of each type
+            password += 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 23)]; // Uppercase
+            password += 'abcdefghijkmnpqrstuvwxyz'[Math.floor(Math.random() * 23)]; // Lowercase  
+            password += '23456789'[Math.floor(Math.random() * 8)]; // Number
+            password += '@#$%&*'[Math.floor(Math.random() * 6)]; // Special
+            
+            // Fill remaining 8 characters
+            for (let i = 4; i < 12; i++) {
+                password += chars[Math.floor(Math.random() * chars.length)];
+            }
+            
+            // Shuffle the password
+            return password.split('').sort(() => Math.random() - 0.5).join('');
+        }
+
+        function generateRandomDate() {
+            const start = new Date(2024, 8, 1); // September 1, 2024
+            const end = new Date();
+            const randomDate = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
+            return randomDate.toLocaleDateString('en-IN') + ' ' + randomDate.toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit'});
+        }
+
+        function loadCredentials() {
+            const container = document.getElementById('credentialsContainer');
+            container.innerHTML = '';
+            
+            if (filteredCredentials.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-search fa-2x mb-2"></i><br>
+                        No branches found matching your search criteria
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredCredentials.forEach((cred, index) => {
+                const route = mockDatabase.routes.find(r => r.id === cred.routeId);
+                const isSelected = selectedBranches.has(cred.id);
+                
+                const credentialCard = document.createElement('div');
+                credentialCard.className = `credential-card ${isSelected ? 'border-primary bg-light' : ''}`;
+                credentialCard.innerHTML = `
+                    <div class="row align-items-center">
+                        <div class="col-md-1">
+                            <input type="checkbox" class="form-check-input" 
+                                   ${isSelected ? 'checked' : ''} 
+                                   onchange="toggleSelection(${cred.id})">
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="mb-1"><strong>${cred.branchCode}</strong></h6>
+                            <p class="mb-1">${cred.branchName}</p>
+                            <small class="text-muted">${cred.location}</small>
+                        </div>
+                        <div class="col-md-2">
+                            <small class="text-muted">Manager:</small><br>
+                            <strong>${cred.manager}</strong><br>
+                            <small class="text-muted">${cred.phone}</small>
+                        </div>
+                        <div class="col-md-2">
+                            <small class="text-muted">Login ID:</small><br>
+                            <code class="bg-info text-white p-1 rounded">${cred.loginId}</code>
+                        </div>
+                        <div class="col-md-2">
+                            <small class="text-muted">Password:</small><br>
+                            <input type="${passwordsVisible ? 'text' : 'password'}" 
+                                   class="password-field form-control-sm" 
+                                   value="${cred.password}" 
+                                   readonly>
+                        </div>
+                        <div class="col-md-1">
+                            <small class="text-muted">Route:</small><br>
+                            <span class="badge bg-secondary">${route ? route.day_of_week.substr(0,3) : 'N/A'}</span>
+                        </div>
+                        <div class="col-md-1">
+                            <div class="btn-group-vertical btn-group-sm">
+                                <button class="btn btn-outline-primary copy-btn" 
+                                        onclick="copyCredentials(${cred.id})" 
+                                        title="Copy Credentials">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <button class="btn btn-outline-warning copy-btn" 
+                                        onclick="resetPassword(${cred.id})" 
+                                        title="Reset Password">
+                                    <i class="fas fa-sync"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>Last Login: ${cred.lastLogin} | 
+                                <i class="fas fa-envelope me-1"></i>${cred.email} | 
+                                <i class="fas fa-user-tag me-1"></i>${cred.role}
+                            </small>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(credentialCard);
+            });
+        }
+
+        function searchBranches() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const routeFilter = document.getElementById('routeFilter').value;
+            
+            filteredCredentials = branchCredentials.filter(cred => {
+                const matchesSearch = !searchTerm || 
+                    cred.branchCode.toLowerCase().includes(searchTerm) ||
+                    cred.branchName.toLowerCase().includes(searchTerm) ||
+                    cred.location.toLowerCase().includes(searchTerm) ||
+                    cred.manager.toLowerCase().includes(searchTerm) ||
+                    cred.loginId.toLowerCase().includes(searchTerm);
+                
+                const matchesRoute = !routeFilter || cred.routeId == routeFilter;
+                
+                return matchesSearch && matchesRoute;
+            });
+            
+            loadCredentials();
+        }
+
+        function filterByRoute() {
+            searchBranches(); // Reuse search logic
+        }
+
+        function showPasswords(show) {
+            passwordsVisible = show;
+            document.getElementById('showBtn').classList.toggle('active', show);
+            document.getElementById('hideBtn').classList.toggle('active', !show);
+            loadCredentials();
+        }
+
+        function toggleSelection(branchId) {
+            if (selectedBranches.has(branchId)) {
+                selectedBranches.delete(branchId);
+            } else {
+                selectedBranches.add(branchId);
+            }
+            loadCredentials();
+        }
+
+        function selectAll() {
+            if (selectedBranches.size === filteredCredentials.length) {
+                selectedBranches.clear();
+            } else {
+                filteredCredentials.forEach(cred => selectedBranches.add(cred.id));
+            }
+            loadCredentials();
+        }
+
+        function copyCredentials(branchId) {
+            const cred = branchCredentials.find(c => c.id === branchId);
+            const text = `Branch: ${cred.branchCode} - ${cred.branchName}
+Login ID: ${cred.loginId}
+Password: ${cred.password}
+Manager: ${cred.manager}
+Phone: ${cred.phone}
+Email: ${cred.email}`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showSuccessMessage(`📋 Credentials copied for ${cred.branchCode}`);
+            });
+        }
+
+        function copySelected() {
+            if (selectedBranches.size === 0) {
+                showErrorMessage('Please select at least one branch');
+                return;
+            }
+            
+            let text = 'CURRENCY CHEST MIS - BRANCH CREDENTIALS\n';
+            text += '=' .repeat(50) + '\n\n';
+            
+            selectedBranches.forEach(branchId => {
+                const cred = branchCredentials.find(c => c.id === branchId);
+                text += `${cred.branchCode} - ${cred.branchName}\n`;
+                text += `Login ID: ${cred.loginId}\n`;
+                text += `Password: ${cred.password}\n`;
+                text += `Manager: ${cred.manager}\n`;
+                text += `Phone: ${cred.phone}\n`;
+                text += `Email: ${cred.email}\n`;
+                text += '-'.repeat(30) + '\n\n';
+            });
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showSuccessMessage(`📋 Copied credentials for ${selectedBranches.size} branches`);
+            });
+        }
+
+        function resetPassword(branchId) {
+            const cred = branchCredentials.find(c => c.id === branchId);
+            cred.password = generateSecurePassword();
+            loadCredentials();
+            showSuccessMessage(`🔑 Password reset for ${cred.branchCode}`);
+        }
+
+        function resetSelected() {
+            if (selectedBranches.size === 0) {
+                showErrorMessage('Please select at least one branch');
+                return;
+            }
+            
+            selectedBranches.forEach(branchId => {
+                const cred = branchCredentials.find(c => c.id === branchId);
+                cred.password = generateSecurePassword();
+            });
+            
+            loadCredentials();
+            showSuccessMessage(`🔑 Passwords reset for ${selectedBranches.size} branches`);
+        }
+
+        function generateAllPasswords() {
+            if (confirm('🔑 Are you sure you want to reset ALL branch passwords?\n\nThis will generate new passwords for all 62 branches.')) {
+                branchCredentials.forEach(cred => {
+                    cred.password = generateSecurePassword();
+                });
+                loadCredentials();
+                showSuccessMessage('🔑 All passwords have been reset successfully!');
+            }
+        }
+
+        function exportCredentials() {
+            let csv = 'Branch Code,Branch Name,Location,Manager,Phone,Email,Login ID,Password,Route,Last Login\n';
+            
+            branchCredentials.forEach(cred => {
+                const route = mockDatabase.routes.find(r => r.id === cred.routeId);
+                csv += `"${cred.branchCode}","${cred.branchName}","${cred.location}","${cred.manager}","${cred.phone}","${cred.email}","${cred.loginId}","${cred.password}","${route ? route.route_name : 'N/A'}","${cred.lastLogin}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'currency_chest_branch_credentials.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showSuccessMessage('📥 Credentials exported to CSV file successfully!');
+        }
+
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message position-fixed';
+            successDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            successDiv.innerHTML = `<i class="fas fa-check-circle me-2"></i>${message}`;
+            document.body.appendChild(successDiv);
+            setTimeout(() => successDiv.remove(), 4000);
+        }
+
+        function showErrorMessage(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message position-fixed';
+            errorDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            errorDiv.innerHTML = `<i class="fas fa-exclamation-circle me-2"></i>${message}`;
+            document.body.appendChild(errorDiv);
+            setTimeout(() => errorDiv.remove(), 4000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Request - Currency Chest MIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 15px 20px;
+            margin: 3px 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,0.15);
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+        }
+        .sidebar .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .user-friendly-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .user-friendly-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        .btn-user-friendly {
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-user-friendly:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .sidebar-brand {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+        }
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+        .success-message {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            background: #e9ecef;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        .step.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .step.completed {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .amount-input {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+        }
+        .priority-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        .priority-badge.selected {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .priority-high { background: #ff4757; color: white; }
+        .priority-normal { background: #3742fa; color: white; }
+        .priority-low { background: #2ed573; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="sidebar-brand mb-4">
+                        <h4 class="text-white mb-1"><i class="fas fa-university"></i> Currency Chest</h4>
+                        <small class="text-white-50">Management Information System</small>
+                        <div class="mt-2">
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cash-requests.html">
+                                <i class="fas fa-money-bill-wave me-2"></i> Cash Requests
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="branches.html">
+                                <i class="fas fa-building me-2"></i> Branches
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="routes.html">
+                                <i class="fas fa-route me-2"></i> Routes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vehicles.html">
+                                <i class="fas fa-truck me-2"></i> Vehicle Movements
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i> Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="help.html">
+                                <i class="fas fa-question-circle me-2"></i> Help
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-plus-circle me-2"></i>Add New Cash Request
+                    </h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <a href="cash-requests.html" class="btn btn-outline-secondary">
+                                <i class="fas fa-list me-2"></i>View All Requests
+                            </a>
+                            <a href="index.html" class="btn btn-outline-primary">
+                                <i class="fas fa-home me-2"></i>Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step Indicator -->
+                <div class="user-friendly-card">
+                    <div class="step-indicator">
+                        <div class="step active" id="step1">
+                            <i class="fas fa-building"></i>
+                            <div>Branch Details</div>
+                        </div>
+                        <div class="step" id="step2">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div>Request Details</div>
+                        </div>
+                        <div class="step" id="step3">
+                            <i class="fas fa-check-circle"></i>
+                            <div>Review & Submit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Request Form -->
+                <form id="addRequestForm" class="user-friendly-card">
+                    <!-- Step 1: Branch Details -->
+                    <div class="form-step active" id="form-step-1">
+                        <h4 class="mb-4">
+                            <i class="fas fa-building text-primary me-2"></i>
+                            Branch Information
+                        </h4>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="branchSelect" class="form-label">
+                                    <i class="fas fa-map-marker-alt me-1"></i>Select Branch
+                                </label>
+                                <select class="form-select" id="branchSelect" required>
+                                    <option value="">Choose a branch...</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="branchCode" class="form-label">Branch Code</label>
+                                <input type="text" class="form-control" id="branchCode" readonly>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="branchManager" class="form-label">Branch Manager</label>
+                                <input type="text" class="form-control" id="branchManager" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="branchPhone" class="form-label">Contact Number</label>
+                                <input type="text" class="form-control" id="branchPhone" readonly>
+                            </div>
+                        </div>
+
+                        <div class="text-end">
+                            <button type="button" class="btn btn-primary btn-user-friendly" onclick="nextStep(2)">
+                                Next <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Request Details -->
+                    <div class="form-step" id="form-step-2" style="display: none;">
+                        <h4 class="mb-4">
+                            <i class="fas fa-money-bill-wave text-success me-2"></i>
+                            Request Details
+                        </h4>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="requestType" class="form-label">
+                                    <i class="fas fa-exchange-alt me-1"></i>Request Type
+                                </label>
+                                <select class="form-select" id="requestType" required>
+                                    <option value="">Select request type...</option>
+                                    <option value="indent">Cash Indent (Receive Cash)</option>
+                                    <option value="offload">Cash Offload (Send Cash)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="amount" class="form-label">
+                                    <i class="fas fa-rupee-sign me-1"></i>Amount (₹)
+                                </label>
+                                <input type="number" class="form-control amount-input" id="amount" 
+                                       placeholder="Enter amount" min="1000" max="50000000" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>Priority Level
+                                </label>
+                                <div class="d-flex justify-content-center">
+                                    <div class="priority-badge priority-high" onclick="setPriority('high')">
+                                        <i class="fas fa-fire me-1"></i>High Priority
+                                    </div>
+                                    <div class="priority-badge priority-normal selected" onclick="setPriority('normal')">
+                                        <i class="fas fa-clock me-1"></i>Normal Priority
+                                    </div>
+                                    <div class="priority-badge priority-low" onclick="setPriority('low')">
+                                        <i class="fas fa-leaf me-1"></i>Low Priority
+                                    </div>
+                                </div>
+                                <input type="hidden" id="priority" value="normal">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="requestDate" class="form-label">
+                                    <i class="fas fa-calendar me-1"></i>Required Date
+                                </label>
+                                <input type="date" class="form-control" id="requestDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="requestTime" class="form-label">
+                                    <i class="fas fa-clock me-1"></i>Preferred Time
+                                </label>
+                                <select class="form-select" id="requestTime">
+                                    <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+                                    <option value="afternoon">Afternoon (12:00 PM - 4:00 PM)</option>
+                                    <option value="evening">Evening (4:00 PM - 6:00 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="remarks" class="form-label">
+                                <i class="fas fa-comment me-1"></i>Additional Remarks
+                            </label>
+                            <textarea class="form-control" id="remarks" rows="3" 
+                                      placeholder="Any special instructions or remarks..."></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-secondary btn-user-friendly" onclick="prevStep(1)">
+                                <i class="fas fa-arrow-left me-2"></i>Previous
+                            </button>
+                            <button type="button" class="btn btn-primary btn-user-friendly" onclick="nextStep(3)">
+                                Review <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Review & Submit -->
+                    <div class="form-step" id="form-step-3" style="display: none;">
+                        <h4 class="mb-4">
+                            <i class="fas fa-check-circle text-info me-2"></i>
+                            Review Your Request
+                        </h4>
+
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6 class="text-muted">Branch Information</h6>
+                                        <p><strong>Branch:</strong> <span id="review-branch"></span></p>
+                                        <p><strong>Code:</strong> <span id="review-code"></span></p>
+                                        <p><strong>Manager:</strong> <span id="review-manager"></span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6 class="text-muted">Request Details</h6>
+                                        <p><strong>Type:</strong> <span id="review-type"></span></p>
+                                        <p><strong>Amount:</strong> <span id="review-amount"></span></p>
+                                        <p><strong>Priority:</strong> <span id="review-priority"></span></p>
+                                        <p><strong>Required Date:</strong> <span id="review-date"></span></p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h6 class="text-muted">Remarks</h6>
+                                        <p id="review-remarks" class="text-muted">No additional remarks</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-secondary btn-user-friendly" onclick="prevStep(2)">
+                                <i class="fas fa-arrow-left me-2"></i>Previous
+                            </button>
+                            <button type="submit" class="btn btn-success btn-user-friendly">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Request
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        let currentStep = 1;
+        let selectedPriority = 'normal';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize form
+            initializeForm();
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('requestDate').value = today;
+            document.getElementById('requestDate').min = today;
+        });
+
+        function initializeForm() {
+            // Load branches from mock database
+            if (typeof mockDatabase !== 'undefined' && mockDatabase.branches) {
+                populateBranches();
+            } else {
+                // Initialize mock database if not loaded
+                setTimeout(() => {
+                    if (typeof initializeMockDatabase === 'function') {
+                        initializeMockDatabase();
+                        populateBranches();
+                    }
+                }, 100);
+            }
+        }
+
+        function populateBranches() {
+            const branchSelect = document.getElementById('branchSelect');
+            branchSelect.innerHTML = '<option value="">Choose a branch...</option>';
+            
+            if (mockDatabase && mockDatabase.branches) {
+                mockDatabase.branches.forEach(branch => {
+                    const option = document.createElement('option');
+                    option.value = branch.id;
+                    option.textContent = `${branch.branch_code} - ${branch.branch_name}`;
+                    branchSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Branch selection handler
+        document.getElementById('branchSelect').addEventListener('change', function() {
+            const branchId = parseInt(this.value);
+            if (branchId && mockDatabase && mockDatabase.branches) {
+                const branch = mockDatabase.branches.find(b => b.id === branchId);
+                if (branch) {
+                    document.getElementById('branchCode').value = branch.branch_code;
+                    document.getElementById('branchManager').value = branch.manager_name;
+                    document.getElementById('branchPhone').value = branch.phone;
+                }
+            } else {
+                document.getElementById('branchCode').value = '';
+                document.getElementById('branchManager').value = '';
+                document.getElementById('branchPhone').value = '';
+            }
+        });
+
+        function nextStep(step) {
+            if (validateCurrentStep()) {
+                // Hide current step
+                document.getElementById(`form-step-${currentStep}`).style.display = 'none';
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                document.getElementById(`step${currentStep}`).classList.add('completed');
+                
+                // Show next step
+                currentStep = step;
+                document.getElementById(`form-step-${currentStep}`).style.display = 'block';
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                
+                // If moving to review step, populate review data
+                if (step === 3) {
+                    populateReview();
+                }
+            }
+        }
+
+        function prevStep(step) {
+            // Hide current step
+            document.getElementById(`form-step-${currentStep}`).style.display = 'none';
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            
+            // Show previous step
+            currentStep = step;
+            document.getElementById(`form-step-${currentStep}`).style.display = 'block';
+            document.getElementById(`step${currentStep}`).classList.remove('completed');
+            document.getElementById(`step${currentStep}`).classList.add('active');
+        }
+
+        function validateCurrentStep() {
+            if (currentStep === 1) {
+                const branchSelect = document.getElementById('branchSelect');
+                if (!branchSelect.value) {
+                    showErrorMessage('Please select a branch');
+                    return false;
+                }
+            } else if (currentStep === 2) {
+                const requestType = document.getElementById('requestType');
+                const amount = document.getElementById('amount');
+                const requestDate = document.getElementById('requestDate');
+                
+                if (!requestType.value) {
+                    showErrorMessage('Please select a request type');
+                    return false;
+                }
+                if (!amount.value || amount.value < 1000) {
+                    showErrorMessage('Please enter a valid amount (minimum ₹1,000)');
+                    return false;
+                }
+                if (!requestDate.value) {
+                    showErrorMessage('Please select a required date');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function setPriority(priority) {
+            selectedPriority = priority;
+            document.getElementById('priority').value = priority;
+            
+            // Update visual selection
+            document.querySelectorAll('.priority-badge').forEach(badge => {
+                badge.classList.remove('selected');
+            });
+            document.querySelector(`.priority-${priority}`).classList.add('selected');
+        }
+
+        function populateReview() {
+            const branchSelect = document.getElementById('branchSelect');
+            const branchText = branchSelect.options[branchSelect.selectedIndex].text;
+            
+            document.getElementById('review-branch').textContent = branchText;
+            document.getElementById('review-code').textContent = document.getElementById('branchCode').value;
+            document.getElementById('review-manager').textContent = document.getElementById('branchManager').value;
+            
+            const requestType = document.getElementById('requestType');
+            const typeText = requestType.options[requestType.selectedIndex].text;
+            document.getElementById('review-type').textContent = typeText;
+            
+            const amount = document.getElementById('amount').value;
+            document.getElementById('review-amount').textContent = `₹${parseInt(amount).toLocaleString('en-IN')}`;
+            
+            const priorityText = selectedPriority.charAt(0).toUpperCase() + selectedPriority.slice(1);
+            document.getElementById('review-priority').textContent = priorityText;
+            
+            document.getElementById('review-date').textContent = document.getElementById('requestDate').value;
+            
+            const remarks = document.getElementById('remarks').value;
+            document.getElementById('review-remarks').textContent = remarks || 'No additional remarks';
+        }
+
+        // Form submission
+        document.getElementById('addRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                branch_id: parseInt(document.getElementById('branchSelect').value),
+                request_type: document.getElementById('requestType').value,
+                amount: parseInt(document.getElementById('amount').value),
+                priority: selectedPriority,
+                required_date: document.getElementById('requestDate').value,
+                preferred_time: document.getElementById('requestTime').value,
+                remarks: document.getElementById('remarks').value,
+                status: 'pending',
+                created_date: new Date().toISOString().split('T')[0],
+                id: Date.now() // Simple ID generation
+            };
+            
+            // Add to mock database
+            if (mockDatabase && mockDatabase.cashRequests) {
+                mockDatabase.cashRequests.push(formData);
+            }
+            
+            // Show success message
+            showSuccessMessage('✅ Cash request submitted successfully! Request ID: REQ' + formData.id);
+            
+            // Redirect after delay
+            setTimeout(() => {
+                window.location.href = 'cash-requests.html';
+            }, 2000);
+        });
+
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message position-fixed';
+            successDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            successDiv.innerHTML = `<i class="fas fa-check-circle me-2"></i>${message}`;
+            document.body.appendChild(successDiv);
+            setTimeout(() => successDiv.remove(), 4000);
+        }
+
+        function showErrorMessage(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'alert alert-danger position-fixed';
+            errorDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            errorDiv.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i>${message}`;
+            document.body.appendChild(errorDiv);
+            setTimeout(() => errorDiv.remove(), 4000);
+        }
+
+        // Format amount input
+        document.getElementById('amount').addEventListener('input', function() {
+            const value = this.value.replace(/,/g, '');
+            if (value) {
+                this.value = parseInt(value).toLocaleString('en-IN');
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                document.getElementById('addRequestForm').dispatchEvent(new Event('submit'));
+            }
+            if (e.key === 'Escape') {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

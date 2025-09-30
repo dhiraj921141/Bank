@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - Currency Chest MIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 15px 20px;
+            margin: 3px 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,0.15);
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+        }
+        .sidebar .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .user-friendly-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .sidebar-brand {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+        }
+        .btn-user-friendly {
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-user-friendly:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .success-message {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .help-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .help-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .faq-item {
+            border-bottom: 1px solid #dee2e6;
+            padding: 15px 0;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-question {
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+        .faq-answer {
+            margin-top: 10px;
+            color: #6c757d;
+            display: none;
+        }
+        .faq-answer.show {
+            display: block;
+        }
+        .keyboard-shortcut {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="sidebar-brand mb-4">
+                        <h4 class="text-white mb-1"><i class="fas fa-university"></i> Currency Chest</h4>
+                        <small class="text-white-50">Management Information System</small>
+                        <div class="mt-2">
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cash-requests.html">
+                                <i class="fas fa-money-bill-wave me-2"></i> Cash Requests
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="branches.html">
+                                <i class="fas fa-building me-2"></i> Branches
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="routes.html">
+                                <i class="fas fa-route me-2"></i> Routes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vehicles.html">
+                                <i class="fas fa-truck me-2"></i> Vehicle Movements
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i> Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="help.html">
+                                <i class="fas fa-question-circle me-2"></i> Help
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-question-circle me-2"></i>Help & Support
+                    </h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button class="btn btn-primary btn-user-friendly" onclick="contactSupport()">
+                                <i class="fas fa-phone me-2"></i>Contact Support
+                            </button>
+                            <a href="index.html" class="btn btn-outline-secondary">
+                                <i class="fas fa-home me-2"></i>Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Categories -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="help-section" onclick="scrollToSection('getting-started')">
+                            <div class="text-center">
+                                <i class="fas fa-play-circle fa-3x mb-3"></i>
+                                <h5>Getting Started</h5>
+                                <p class="mb-0">Learn the basics of using the system</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="help-section" onclick="scrollToSection('user-guide')">
+                            <div class="text-center">
+                                <i class="fas fa-book fa-3x mb-3"></i>
+                                <h5>User Guide</h5>
+                                <p class="mb-0">Detailed instructions for all features</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="help-section" onclick="scrollToSection('troubleshooting')">
+                            <div class="text-center">
+                                <i class="fas fa-tools fa-3x mb-3"></i>
+                                <h5>Troubleshooting</h5>
+                                <p class="mb-0">Common issues and solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Getting Started -->
+                <div class="user-friendly-card" id="getting-started">
+                    <h5 class="mb-3">
+                        <i class="fas fa-play-circle text-primary me-2"></i>Getting Started
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>System Overview</h6>
+                            <p>The Currency Chest Management Information System (MIS) helps you manage cash requests, track vehicle movements, and monitor branch operations efficiently.</p>
+                            
+                            <h6>Key Features</h6>
+                            <ul>
+                                <li>Submit and track cash requests</li>
+                                <li>Monitor vehicle movements in real-time</li>
+                                <li>Generate comprehensive reports</li>
+                                <li>Manage branch information</li>
+                                <li>Plan and optimize routes</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Quick Actions</h6>
+                            <div class="d-grid gap-2">
+                                <a href="add-request.html" class="btn btn-primary">
+                                    <i class="fas fa-plus me-2"></i>Submit New Request
+                                </a>
+                                <a href="cash-requests.html" class="btn btn-warning">
+                                    <i class="fas fa-list me-2"></i>View All Requests
+                                </a>
+                                <a href="vehicles.html" class="btn btn-info">
+                                    <i class="fas fa-truck me-2"></i>Track Vehicles
+                                </a>
+                                <a href="reports.html" class="btn btn-success">
+                                    <i class="fas fa-chart-bar me-2"></i>Generate Reports
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keyboard Shortcuts -->
+                <div class="user-friendly-card">
+                    <h5 class="mb-3">
+                        <i class="fas fa-keyboard text-info me-2"></i>Keyboard Shortcuts
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-sm">
+                                <tbody>
+                                    <tr>
+                                        <td><span class="keyboard-shortcut">Ctrl + N</span></td>
+                                        <td>New Request</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="keyboard-shortcut">Ctrl + D</span></td>
+                                        <td>Dashboard</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="keyboard-shortcut">Ctrl + H</span></td>
+                                        <td>Help</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-sm">
+                                <tbody>
+                                    <tr>
+                                        <td><span class="keyboard-shortcut">Ctrl + S</span></td>
+                                        <td>Save/Submit Form</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="keyboard-shortcut">Esc</span></td>
+                                        <td>Cancel/Go Back</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="keyboard-shortcut">F5</span></td>
+                                        <td>Refresh Page</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Guide -->
+                <div class="user-friendly-card" id="user-guide">
+                    <h5 class="mb-3">
+                        <i class="fas fa-book text-success me-2"></i>User Guide
+                    </h5>
+                    
+                    <h6>How to Submit a Cash Request</h6>
+                    <ol>
+                        <li>Click on "New Request" button or use <span class="keyboard-shortcut">Ctrl + N</span></li>
+                        <li>Select the branch from the dropdown</li>
+                        <li>Choose request type (Indent or Offload)</li>
+                        <li>Enter the amount and set priority</li>
+                        <li>Select required date and time</li>
+                        <li>Add any remarks if needed</li>
+                        <li>Review and submit the request</li>
+                    </ol>
+
+                    <h6>How to Track Vehicles</h6>
+                    <ol>
+                        <li>Go to Vehicle Movements page</li>
+                        <li>View real-time status of all vehicles</li>
+                        <li>Click on track button to see location</li>
+                        <li>Use contact button to call the driver</li>
+                    </ol>
+
+                    <h6>How to Generate Reports</h6>
+                    <ol>
+                        <li>Navigate to Reports page</li>
+                        <li>Choose report type (Daily, Weekly, Monthly)</li>
+                        <li>Set date range and format</li>
+                        <li>Click Generate Report</li>
+                        <li>Download or view the generated report</li>
+                    </ol>
+                </div>
+
+                <!-- FAQ -->
+                <div class="user-friendly-card" id="troubleshooting">
+                    <h5 class="mb-3">
+                        <i class="fas fa-question text-warning me-2"></i>Frequently Asked Questions
+                    </h5>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(1)">
+                            <span>How do I reset my password?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq-1">
+                            Contact your system administrator or use the "Forgot Password" link on the login page. For security reasons, passwords can only be reset by authorized personnel.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(2)">
+                            <span>Why is my request taking long to process?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq-2">
+                            Request processing time depends on several factors including priority level, amount, and current vehicle availability. High priority requests are processed first. Check the status in the Cash Requests section.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(3)">
+                            <span>Can I modify a submitted request?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq-3">
+                            Requests can only be modified if they are still in "Pending" status. Once approved or dispatched, modifications require supervisor approval. Contact support for assistance.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(4)">
+                            <span>How do I track my cash request?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq-4">
+                            Go to Cash Requests page to see all your requests with current status. You can also track the assigned vehicle in the Vehicle Movements section.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(5)">
+                            <span>What browsers are supported?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq-5">
+                            The system works best with modern browsers including Chrome, Firefox, Safari, and Edge. Make sure JavaScript is enabled for full functionality.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="user-friendly-card">
+                    <h5 class="mb-3">
+                        <i class="fas fa-phone text-danger me-2"></i>Contact Support
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Technical Support</h6>
+                            <p><i class="fas fa-phone me-2"></i>+91 22 1234 5678</p>
+                            <p><i class="fas fa-envelope me-2"></i>support@currencychest.com</p>
+                            <p><i class="fas fa-clock me-2"></i>24/7 Support Available</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Emergency Contact</h6>
+                            <p><i class="fas fa-phone me-2"></i>+91 22 9876 5432</p>
+                            <p><i class="fas fa-envelope me-2"></i>emergency@currencychest.com</p>
+                            <p><i class="fas fa-exclamation-triangle me-2"></i>For urgent issues only</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function toggleFaq(faqNumber) {
+            const answer = document.getElementById(`faq-${faqNumber}`);
+            const icon = event.currentTarget.querySelector('i');
+            
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer').forEach(item => {
+                    item.classList.remove('show');
+                });
+                document.querySelectorAll('.faq-question i').forEach(icon => {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                });
+                
+                // Open clicked FAQ
+                answer.classList.add('show');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        function contactSupport() {
+            showSuccessMessage('📞 Connecting you to technical support... Please hold.');
+        }
+
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message position-fixed';
+            successDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            successDiv.innerHTML = `<i class="fas fa-check-circle me-2"></i>${message}`;
+            document.body.appendChild(successDiv);
+            setTimeout(() => successDiv.remove(), 4000);
+        }
+    </script>
+</body>
+</html>

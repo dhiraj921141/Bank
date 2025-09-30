@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Currency Chest MIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 15px 20px;
+            margin: 3px 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,0.15);
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+        }
+        .sidebar .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .user-friendly-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .sidebar-brand {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+        }
+        .btn-user-friendly {
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-user-friendly:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .success-message {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .report-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .chart-container {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px dashed #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="sidebar-brand mb-4">
+                        <h4 class="text-white mb-1"><i class="fas fa-university"></i> Currency Chest</h4>
+                        <small class="text-white-50">Management Information System</small>
+                        <div class="mt-2">
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cash-requests.html">
+                                <i class="fas fa-money-bill-wave me-2"></i> Cash Requests
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="branches.html">
+                                <i class="fas fa-building me-2"></i> Branches
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="routes.html">
+                                <i class="fas fa-route me-2"></i> Routes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vehicles.html">
+                                <i class="fas fa-truck me-2"></i> Vehicle Movements
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i> Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="help.html">
+                                <i class="fas fa-question-circle me-2"></i> Help
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-chart-bar me-2"></i>Reports & Analytics
+                    </h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button class="btn btn-primary btn-user-friendly" onclick="exportData()">
+                                <i class="fas fa-download me-2"></i>Export
+                            </button>
+                            <a href="index.html" class="btn btn-outline-secondary">
+                                <i class="fas fa-home me-2"></i>Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Categories -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="report-card" onclick="generateReport('daily')">
+                            <div class="text-center">
+                                <i class="fas fa-calendar-day fa-3x mb-3"></i>
+                                <h5>Daily Reports</h5>
+                                <p class="mb-0">Cash movements, requests, and branch activities</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="report-card" onclick="generateReport('weekly')">
+                            <div class="text-center">
+                                <i class="fas fa-calendar-week fa-3x mb-3"></i>
+                                <h5>Weekly Reports</h5>
+                                <p class="mb-0">Weekly trends and performance metrics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="report-card" onclick="generateReport('monthly')">
+                            <div class="text-center">
+                                <i class="fas fa-calendar-alt fa-3x mb-3"></i>
+                                <h5>Monthly Reports</h5>
+                                <p class="mb-0">Comprehensive monthly analysis</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="user-friendly-card">
+                    <h5 class="mb-3">
+                        <i class="fas fa-tachometer-alt text-primary me-2"></i>Quick Statistics
+                    </h5>
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h3 class="text-primary">₹127L</h3>
+                                    <p class="text-muted mb-0">Today's Total</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h3 class="text-success">12</h3>
+                                    <p class="text-muted mb-0">Requests Processed</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h3 class="text-warning">5</h3>
+                                    <p class="text-muted mb-0">Pending Requests</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h3 class="text-info">95%</h3>
+                                    <p class="text-muted mb-0">Efficiency Rate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Filters -->
+                <div class="user-friendly-card">
+                    <h5 class="mb-3">
+                        <i class="fas fa-filter text-info me-2"></i>Generate Custom Report
+                    </h5>
+                    <form id="reportForm">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="reportType" class="form-label">Report Type</label>
+                                <select class="form-select" id="reportType">
+                                    <option value="cash-movement">Cash Movement</option>
+                                    <option value="branch-performance">Branch Performance</option>
+                                    <option value="vehicle-utilization">Vehicle Utilization</option>
+                                    <option value="request-analysis">Request Analysis</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="startDate" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="startDate">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="endDate" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="endDate">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="format" class="form-label">Format</label>
+                                <select class="form-select" id="format">
+                                    <option value="pdf">PDF</option>
+                                    <option value="excel">Excel</option>
+                                    <option value="csv">CSV</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-success btn-user-friendly">
+                                <i class="fas fa-chart-line me-2"></i>Generate Report
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sample Chart -->
+                <div class="user-friendly-card">
+                    <h5 class="mb-3">
+                        <i class="fas fa-chart-area text-success me-2"></i>Cash Movement Trends
+                    </h5>
+                    <div class="chart-container">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-chart-line fa-3x mb-3"></i>
+                            <h5>Interactive Charts Coming Soon</h5>
+                            <p>Advanced analytics and visualization features will be available here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Reports -->
+                <div class="user-friendly-card">
+                    <h5 class="mb-3">
+                        <i class="fas fa-history text-warning me-2"></i>Recent Reports
+                    </h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Report Name</th>
+                                    <th>Type</th>
+                                    <th>Generated On</th>
+                                    <th>Size</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Daily Cash Movement Report</td>
+                                    <td><span class="badge bg-primary">Daily</span></td>
+                                    <td>Today, 9:00 AM</td>
+                                    <td>2.3 MB</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="downloadReport('daily-cash-movement')">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="viewReport('daily-cash-movement')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Weekly Branch Performance</td>
+                                    <td><span class="badge bg-success">Weekly</span></td>
+                                    <td>Yesterday, 6:00 PM</td>
+                                    <td>1.8 MB</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="downloadReport('weekly-branch-performance')">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="viewReport('weekly-branch-performance')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Monthly Vehicle Utilization</td>
+                                    <td><span class="badge bg-warning">Monthly</span></td>
+                                    <td>3 days ago</td>
+                                    <td>4.1 MB</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="downloadReport('monthly-vehicle-utilization')">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="viewReport('monthly-vehicle-utilization')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default dates
+            const today = new Date();
+            const lastWeek = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+            
+            document.getElementById('startDate').value = lastWeek.toISOString().split('T')[0];
+            document.getElementById('endDate').value = today.toISOString().split('T')[0];
+        });
+
+        // Report form submission
+        document.getElementById('reportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const reportType = document.getElementById('reportType').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const format = document.getElementById('format').value;
+            
+            generateCustomReport(reportType, startDate, endDate, format);
+        });
+
+        function generateReport(type) {
+            const reportTypes = {
+                'daily': 'Daily Report',
+                'weekly': 'Weekly Report',
+                'monthly': 'Monthly Report'
+            };
+            
+            showSuccessMessage(`📊 Generating ${reportTypes[type]}... This may take a few moments.`);
+            
+            // Simulate report generation
+            setTimeout(() => {
+                showSuccessMessage(`✅ ${reportTypes[type]} generated successfully! Check your downloads.`);
+            }, 2000);
+        }
+
+        function generateCustomReport(type, startDate, endDate, format) {
+            const typeNames = {
+                'cash-movement': 'Cash Movement',
+                'branch-performance': 'Branch Performance',
+                'vehicle-utilization': 'Vehicle Utilization',
+                'request-analysis': 'Request Analysis'
+            };
+            
+            showSuccessMessage(`📈 Generating ${typeNames[type]} report from ${startDate} to ${endDate} in ${format.toUpperCase()} format...`);
+            
+            setTimeout(() => {
+                showSuccessMessage(`✅ Custom ${typeNames[type]} report generated successfully!`);
+            }, 3000);
+        }
+
+        function downloadReport(reportId) {
+            showSuccessMessage(`📥 Downloading report: ${reportId}`);
+        }
+
+        function viewReport(reportId) {
+            showSuccessMessage(`👁️ Opening report: ${reportId} in new window`);
+        }
+
+        function exportData() {
+            showSuccessMessage('📤 Exporting all data... This may take a few minutes for large datasets.');
+        }
+
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message position-fixed';
+            successDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            successDiv.innerHTML = `<i class="fas fa-check-circle me-2"></i>${message}`;
+            document.body.appendChild(successDiv);
+            setTimeout(() => successDiv.remove(), 4000);
+        }
+    </script>
+</body>
+</html>

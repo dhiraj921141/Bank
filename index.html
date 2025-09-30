@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Chest MIS - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 15px 20px;
+            margin: 3px 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,0.15);
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+        }
+        .sidebar .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .stat-card-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .stat-card-success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        .stat-card-info {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+        .user-friendly-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .user-friendly-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        .btn-user-friendly {
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-user-friendly:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .sidebar-brand {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+        }
+        .success-message {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="sidebar-brand mb-4">
+                        <h4 class="text-white mb-1"><i class="fas fa-university"></i> Currency Chest</h4>
+                        <small class="text-white-50">Management Information System</small>
+                        <div class="mt-2">
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="cash-requests.html">
+                                <i class="fas fa-money-bill-wave me-2"></i> Cash Requests
+                                <span class="notification-badge" id="pending-requests-badge">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="branches.html">
+                                <i class="fas fa-building me-2"></i> Branches
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="routes.html">
+                                <i class="fas fa-route me-2"></i> Routes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vehicles.html">
+                                <i class="fas fa-truck me-2"></i> Vehicle Movements
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i> Reports
+                            </a>
+                        </li>
+                            <a class="nav-link" href="help.html">
+                                <i class="fas fa-question-circle me-2"></i> Help
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pages/admin.html" class="btn btn-warning">
+                                <i class="fas fa-shield-alt me-2"></i>Admin Panel
+                            </a>
+                            <a href="pages/unified-login.html" class="btn btn-info">
+                                <i class="fas fa-users me-2"></i>Unified Login
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Dashboard</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <span class="badge bg-primary current-date"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Welcome Section -->
+                <div class="user-friendly-card mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-2">
+                                <i class="fas fa-sun text-warning me-2"></i>
+                                <span id="greeting">Good Day!</span>
+                            </h2>
+                            <p class="text-muted mb-0">Welcome to your Currency Chest Management System. Here's your operations overview for today.</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="btn-group" role="group">
+                                <a href="add-request.html" class="btn btn-primary btn-user-friendly">
+                                    <i class="fas fa-plus me-2"></i>New Request
+                                </a>
+                                <button class="btn btn-outline-primary btn-user-friendly" onclick="refreshDashboard()">
+                                    <i class="fas fa-sync me-2"></i>Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card user-friendly-card">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-calendar-day fa-3x text-white opacity-75"></i>
+                                </div>
+                                <h3 class="text-white mb-1" id="today-requests">12</h3>
+                                <p class="text-white-50 mb-0">Today's Requests</p>
+                                <small class="text-white-50">
+                                    <span id="completion-rate">75%</span> Completed
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card-warning user-friendly-card">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-clock fa-3x text-white opacity-75"></i>
+                                </div>
+                                <h3 class="text-white mb-1" id="pending-requests">5</h3>
+                                <p class="text-white-50 mb-0">Pending Requests</p>
+                                <small class="text-white-50">Needs Approval</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card-success user-friendly-card">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-truck fa-3x text-white opacity-75"></i>
+                                </div>
+                                <h3 class="text-white mb-1" id="active-vehicles">2</h3>
+                                <p class="text-white-50 mb-0">Active Vehicles</p>
+                                <small class="text-white-50">On Route</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card-info user-friendly-card">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-building fa-3x text-white opacity-75"></i>
+                                </div>
+                                <h3 class="text-white mb-1">62</h3>
+                                <p class="text-white-50 mb-0">Total Branches</p>
+                                <small class="text-white-50">All Active</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Requests -->
+                <div class="user-friendly-card mb-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-clock me-2"></i>Recent Cash Requests
+                        <small class="text-muted ms-2">Latest requests requiring attention</small>
+                    </h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Branch</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-requests">
+                                <tr>
+                                    <td><strong>BR015</strong> - Kurla East Branch</td>
+                                    <td><span class="badge bg-success">Indent</span></td>
+                                    <td>₹15,00,000</td>
+                                    <td><span class="badge bg-warning">High</span></td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success" onclick="approveRequest(15)">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info" onclick="viewRequest(15)">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BR032</strong> - Vashi Branch</td>
+                                    <td><span class="badge bg-warning">Offload</span></td>
+                                    <td>₹8,00,000</td>
+                                    <td><span class="badge bg-info">Normal</span></td>
+                                    <td><span class="badge bg-success">Approved</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="dispatchRequest(32)">
+                                            <i class="fas fa-truck"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info" onclick="viewRequest(32)">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BR048</strong> - Thane West Branch</td>
+                                    <td><span class="badge bg-success">Indent</span></td>
+                                    <td>₹20,00,000</td>
+                                    <td><span class="badge bg-danger">High</span></td>
+                                    <td><span class="badge bg-primary">Dispatched</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success" onclick="completeRequest(48)">
+                                            <i class="fas fa-check-double"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info" onclick="trackVehicle(48)">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="user-friendly-card">
+                            <h5 class="mb-3">
+                                <i class="fas fa-bolt text-warning me-2"></i>Quick Actions
+                            </h5>
+                            <div class="d-grid gap-2">
+                                <a href="add-request.html" class="btn btn-primary btn-user-friendly">
+                                    <i class="fas fa-plus me-2"></i>Submit New Request
+                                </a>
+                                <a href="cash-requests.html" class="btn btn-warning btn-user-friendly">
+                                    <i class="fas fa-list me-2"></i>View All Requests
+                                </a>
+                                <a href="vehicles.html" class="btn btn-info btn-user-friendly">
+                                    <i class="fas fa-truck me-2"></i>Track Vehicles
+                                </a>
+                                <a href="reports.html" class="btn btn-success btn-user-friendly">
+                                    <i class="fas fa-chart-bar me-2"></i>Generate Reports
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="user-friendly-card">
+                            <h5 class="mb-3">
+                                <i class="fas fa-chart-line text-success me-2"></i>Today's Summary
+                            </h5>
+                            <div class="row text-center">
+                                <div class="col-6 mb-3">
+                                    <h4 class="text-primary">₹85L</h4>
+                                    <small class="text-muted">Cash Sent</small>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <h4 class="text-success">₹42L</h4>
+                                    <small class="text-muted">Cash Collected</small>
+                                </div>
+                                <div class="col-6">
+                                    <h4 class="text-warning">₹127L</h4>
+                                    <small class="text-muted">Total Processed</small>
+                                </div>
+                                <div class="col-6">
+                                    <h4 class="text-info">95%</h4>
+                                    <small class="text-muted">Efficiency</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div style="position: fixed; bottom: 20px; left: 20px; z-index: 1000;">
+        <div class="btn-group-vertical">
+            <button class="btn btn-primary btn-user-friendly mb-2" onclick="showQuickStats()" title="Quick Stats">
+                <i class="fas fa-chart-line"></i>
+            </button>
+            <a href="add-request.html" class="btn btn-success btn-user-friendly" title="New Request (Ctrl+N)">
+                <i class="fas fa-plus"></i>
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        // Dashboard-specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set greeting based on time
+            const hour = new Date().getHours();
+            let greeting = 'Good Day!';
+            if (hour < 12) greeting = 'Good Morning!';
+            else if (hour < 18) greeting = 'Good Afternoon!';
+            else greeting = 'Good Evening!';
+            
+            document.getElementById('greeting').textContent = greeting;
+            
+            // Load dashboard data
+            loadDashboardData();
+            
+            // Simulate real-time updates
+            setInterval(updateStats, 30000);
+        });
+
+        function loadDashboardData() {
+            const dashboardData = API.getDashboardData();
+            const dailySummary = API.getDailySummary();
+            
+            // Update statistics cards
+            document.getElementById('today-requests').textContent = dashboardData.today_requests.length;
+            document.getElementById('pending-requests').textContent = dashboardData.pending_requests;
+            document.getElementById('active-vehicles').textContent = dashboardData.today_movements.filter(m => m.status === 'in_transit').length;
+            
+            // Update completion rate
+            const completedToday = dashboardData.today_requests.filter(r => r.status === 'completed').length;
+            const completionRate = dashboardData.today_requests.length > 0 ? 
+                Math.round((completedToday / dashboardData.today_requests.length) * 100) : 0;
+            document.getElementById('completion-rate').textContent = `${completionRate}%`;
+            
+            // Update notification badge
+            const badge = document.getElementById('pending-requests-badge');
+            if (badge) {
+                badge.textContent = dashboardData.pending_requests;
+                badge.style.display = dashboardData.pending_requests > 0 ? 'flex' : 'none';
+            }
+            
+            // Update recent requests table
+            updateRecentRequestsTable(dashboardData.today_requests.slice(0, 3));
+            
+            // Update summary cards
+            updateSummaryCards(dashboardData);
+        }
+
+        function updateRecentRequestsTable(requests) {
+            const tbody = document.getElementById('recent-requests');
+            if (!tbody || requests.length === 0) return;
+            
+            tbody.innerHTML = '';
+            
+            requests.forEach(request => {
+                const branch = mockDatabase.branches.find(b => b.id === request.branch_id);
+                const row = document.createElement('tr');
+                
+                const priorityClass = {
+                    'high': 'bg-danger',
+                    'normal': 'bg-info', 
+                    'low': 'bg-secondary'
+                }[request.priority] || 'bg-info';
+                
+                const statusClass = {
+                    'pending': 'bg-warning',
+                    'approved': 'bg-success',
+                    'dispatched': 'bg-primary',
+                    'completed': 'bg-info'
+                }[request.status] || 'bg-secondary';
+                
+                const typeClass = request.request_type === 'indent' ? 'bg-success' : 'bg-warning';
+                
+                row.innerHTML = `
+                    <td><strong>${branch.branch_code}</strong> - ${branch.branch_name}</td>
+                    <td><span class="badge ${typeClass}">${request.request_type.charAt(0).toUpperCase() + request.request_type.slice(1)}</span></td>
+                    <td>${formatCurrency(request.amount)}</td>
+                    <td><span class="badge ${priorityClass}">${request.priority.charAt(0).toUpperCase() + request.priority.slice(1)}</span></td>
+                    <td><span class="badge ${statusClass}">${request.status.charAt(0).toUpperCase() + request.status.slice(1)}</span></td>
+                    <td>
+                        ${request.status === 'pending' ? 
+                            `<button class="btn btn-sm btn-success" onclick="approveRequest(${request.id})">
+                                <i class="fas fa-check"></i>
+                            </button>` : ''}
+                        ${request.status === 'approved' ? 
+                            `<button class="btn btn-sm btn-primary" onclick="dispatchRequest(${request.id})">
+                                <i class="fas fa-truck"></i>
+                            </button>` : ''}
+                        ${request.status === 'dispatched' ? 
+                            `<button class="btn btn-sm btn-success" onclick="completeRequest(${request.id})">
+                                <i class="fas fa-check-double"></i>
+                            </button>` : ''}
+                        <button class="btn btn-sm btn-info" onclick="viewRequest(${request.id})">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateSummaryCards(dashboardData) {
+            // Update today's summary section
+            const summarySection = document.querySelector('.user-friendly-card:last-child .row.text-center');
+            if (summarySection) {
+                summarySection.innerHTML = `
+                    <div class="col-6 mb-3">
+                        <h4 class="text-primary">${formatCurrency(dashboardData.total_cash_to_send)}</h4>
+                        <small class="text-muted">Cash Sent</small>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h4 class="text-success">${formatCurrency(dashboardData.total_cash_to_collect)}</h4>
+                        <small class="text-muted">Cash Collected</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-warning">${formatCurrency(dashboardData.total_cash_to_send + dashboardData.total_cash_to_collect)}</h4>
+                        <small class="text-muted">Total Processed</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-info">95%</h4>
+                        <small class="text-muted">Efficiency</small>
+                    </div>
+                `;
+            }
+        }
+
+        function updateStats() {
+            // Simulate changing numbers
+            const todayRequests = document.getElementById('today-requests');
+            const pendingRequests = document.getElementById('pending-requests');
+            
+            // Add some randomness to make it feel live
+            const currentRequests = parseInt(todayRequests.textContent);
+            const currentPending = parseInt(pendingRequests.textContent);
+            
+            if (Math.random() > 0.7) {
+                todayRequests.textContent = currentRequests + Math.floor(Math.random() * 3);
+                pendingRequests.textContent = Math.max(0, currentPending + Math.floor(Math.random() * 3) - 1);
+            }
+        }
+
+        function approveRequest(id) {
+            showSuccessMessage(`✅ Request BR${String(id).padStart(3, '0')} approved successfully!`);
+            // Update UI
+            setTimeout(() => {
+                const pendingCount = document.getElementById('pending-requests');
+                pendingCount.textContent = Math.max(0, parseInt(pendingCount.textContent) - 1);
+            }, 1000);
+        }
+
+        function viewRequest(id) {
+            showSuccessMessage(`👁️ Viewing details for request BR${String(id).padStart(3, '0')}`);
+        }
+
+        function dispatchRequest(id) {
+            showSuccessMessage(`🚛 Request BR${String(id).padStart(3, '0')} dispatched for delivery!`);
+        }
+
+        function completeRequest(id) {
+            showSuccessMessage(`✅ Request BR${String(id).padStart(3, '0')} completed successfully!`);
+        }
+
+        function trackVehicle(id) {
+            showSuccessMessage(`📍 Tracking vehicle for request BR${String(id).padStart(3, '0')}`);
+        }
+
+        function refreshDashboard() {
+            showSuccessMessage('🔄 Dashboard refreshed with latest data!');
+            updateStats();
+        }
+
+        function showQuickStats() {
+            showSuccessMessage('📊 Quick stats: 62 branches active, 2 vehicles on route, ₹127L processed today');
+        }
+
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message position-fixed';
+            successDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            successDiv.innerHTML = `<i class="fas fa-check-circle me-2"></i>${message}`;
+            document.body.appendChild(successDiv);
+            setTimeout(() => successDiv.remove(), 4000);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'h') {
+                e.preventDefault();
+                window.location.href = 'help.html';
+            }
+            if (e.ctrlKey && e.key === 'd') {
+                e.preventDefault();
+                window.location.href = 'index.html';
+            }
+            if (e.ctrlKey && e.key === 'n') {
+                e.preventDefault();
+                window.location.href = 'add-request.html';
+            }
+        });
+    </script>
+</body>
+</html>
